@@ -10,6 +10,8 @@ public class Game {
     //para saber se será x ou 0
     //se igual a 0 será 0; se 1 = x
     private int jogador = 0;
+    private int parada = 1;
+    private int contagem = 0;
 
     //método para criar vazio nas colunas;
     public Game(){
@@ -20,11 +22,20 @@ public class Game {
         }
     }
     public void executar() {
-       //no método executar, chamando o método tela
-        tela();
-        //no comando executar chama a verificação de jogador
-        verificarjogador();
-        System.out.println(jogador);
+
+        //laço de repetição
+        do {
+
+            //no método executar, chamando o método tela
+            tela();
+            //no comando executar chama a verificação de jogador
+            verificarjogador();
+            System.out.println(jogador);
+            //chamando método jogadas para validação
+            jogadas();
+            verificarPartida();
+
+        } while (parada != 0);
     }
 
     //método para a criação da tela a partir da matriz
@@ -53,18 +64,98 @@ public class Game {
         int linha_jogada;
         int coluna_jogada;
 
-        System.out.println("Digite a linha escolhida: ");
-        linha_jogada = j.nextInt();
+        //adicionando laço de repetição
+        //enquanto o jogador não fazer uma jogada válida, repete
+        do {
 
-        System.out.println("Digite a coluna escolhida: ");
-        coluna_jogada = j.nextInt();
+            System.out.println("Digite a linha escolhida: ");
+            linha_jogada = j.nextInt();
 
-        if (linha_jogada >= 0 && linha_jogada < 3 &&
-                coluna_jogada >= 0 && coluna_jogada < 3 &&
-                tabuleiro[linha_jogada][coluna_jogada].equals(" ")) {
+            System.out.println("Digite a coluna escolhida: ");
+            coluna_jogada = j.nextInt();
 
-            // marcar a jogada aqui
+            if (linha_jogada >= 0 && linha_jogada < 3 &&
+                    coluna_jogada >= 0 && coluna_jogada < 3 &&
+                    tabuleiro[linha_jogada][coluna_jogada].equals(" ")) {
 
+                //se a jogada é válida, chamamos a função preencherTabela
+                preencherTabela(linha_jogada, coluna_jogada);
+
+                //conta a jogada válida, para saber quando o tabuleiro encheu
+                contagem++;
+                break;
+            } else {
+                System.out.println("Tente novamente!");
+            }
+
+        } while (true);
+
+    }
+    //função preencher tabela para povoar com x e o as colunas e linhas
+    //para isso usamos if/else
+    public String preencherTabela (int linha, int coluna) {
+        if(jogador == 0) {
+            tabuleiro [linha] [coluna] = "o";
+        } else {
+            tabuleiro[linha] [coluna] = "x";
+        }
+        return tabuleiro [linha][coluna];
+    }
+
+    public void verificarPartida() {
+
+        //fazer contagem das linhas
+        for (int i = 0; i <3; i++) {
+            if (tabuleiro [i][0].equals(tabuleiro[i][1]) &&
+                    tabuleiro[i][0].equals(tabuleiro[i][2]) &&
+                    !tabuleiro[i][0].equals(" ")){
+                if(jogador == 0) {
+                    tela();
+                    System.out.println("Circulo venceu!");
+                } else {
+                    tela();
+                    System.out.println("O x venceu!");
+                }
+                parada = 0;
+                break;
+            }
+        }
+        //verificar colunas
+        for (int i = 0; i <3; i++) {
+            if (tabuleiro [0][i].equals(tabuleiro[1][i]) &&
+                    tabuleiro[0][i].equals(tabuleiro[2][i]) &&
+                    !tabuleiro[0][i].equals(" ")){
+                if(jogador == 0) {
+                    tela();
+                    System.out.println("Circulo venceu!");
+                } else {
+                    tela();
+                    System.out.println("O x venceu!");
+                }
+                parada = 0;
+                break;
+            }
+        }
+        //verificar diagonais
+        if((tabuleiro[0][0].equals(tabuleiro[1][1]) &&
+                tabuleiro [0][0].equals(tabuleiro[2][2]) &&
+                !tabuleiro[0][0].equals(" ")) ||  (tabuleiro [2][0].equals(tabuleiro [1][1])
+                && tabuleiro [2][0].equals(tabuleiro [0][2]) && !tabuleiro [2][0].equals(" "))) {
+            if(jogador == 0) {
+                tela();
+                System.out.println("Circulo venceu!");
+            } else {
+                tela();
+                System.out.println("O x venceu!");
+            }
+            parada = 0;
+        }
+
+        //se ninguém venceu e o tabuleiro encheu, deu velha
+        if (parada != 0 && contagem == 9) {
+            tela();
+            System.out.println("Deu velha!");
+            parada = 0;
         }
     }
 }
