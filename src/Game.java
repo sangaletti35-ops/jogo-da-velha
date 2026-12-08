@@ -13,6 +13,7 @@ public class Game {
     private int parada = 1;
     private int contagem = 0;
 
+
     //método para criar vazio nas colunas;
     public Game(){
         for (int i=0; i<3; i++) {
@@ -68,11 +69,30 @@ public class Game {
         //enquanto o jogador não fazer uma jogada válida, repete
         do {
 
-            System.out.println("Digite a linha escolhida: ");
-            linha_jogada = j.nextInt();
+            System.out.println("Digite a linha escolhida (0, 1 ou 2): ");
+            String texto = j.next();
 
-            System.out.println("Digite a coluna escolhida: ");
-            coluna_jogada = j.nextInt();
+            System.out.println("Digite a coluna escolhida (0, 1 ou 2): ");
+            texto = j.next();
+
+            //acrescentando válidação: o jogo só segue se digitar 0,1,3 (colunas)
+            //se digitar errado, avisa que a opção é inválida
+            while (!texto.equals("0") && !texto.equals("1") && !texto.equals("2")) {
+                System.out.println("Valor inválido! Digite 0, 1 ou 2.");
+                texto = j.next();
+            }
+
+            linha_jogada = Integer.parseInt(texto);
+
+            //acrescentando válidação: o jogo só segue se digitar 0,1,3 (colunas)
+            //se digitar errado, avisa que a opção é inválida
+            while (!texto.equals("0") && !texto.equals("1") && !texto.equals("2")) {
+                System.out.println("Valor inválido! Digite 0, 1 ou 2.");
+                texto = j.next();
+            }
+
+            coluna_jogada = Integer.parseInt(texto);
+
 
             if (linha_jogada >= 0 && linha_jogada < 3 &&
                     coluna_jogada >= 0 && coluna_jogada < 3 &&
@@ -158,4 +178,5 @@ public class Game {
             parada = 0;
         }
     }
+
 }
