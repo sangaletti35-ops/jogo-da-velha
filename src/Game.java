@@ -41,11 +41,19 @@ public class Game {
 
     //método para a criação da tela a partir da matriz
     public void tela(){
-        System.out.println("   0   1   2");
-        System.out.println(" 0 " + tabuleiro [0][0] + " | " + tabuleiro [0][1] + " | " + tabuleiro [0][2]);
-        System.out.println(" 1 " + tabuleiro [1][0] + " | " + tabuleiro [1][1] + " | " + tabuleiro [1][2]);
-        System.out.println(" 2 " + tabuleiro [2][0] + " | " + tabuleiro [2][1] + " | " + tabuleiro [2][2]);
+        String topo      = "   ┌─────┬─────┬─────┐";
+        String separador = "   ├─────┼─────┼─────┤";
+        String base      = "   └─────┴─────┴─────┘";
 
+        System.out.println("      0     1     2");
+        System.out.println(topo);
+        System.out.println(" 0 │  " + tabuleiro[0][0] + "  │  " + tabuleiro[0][1] + "  │  " + tabuleiro[0][2] + "  │");
+        System.out.println(separador);
+        System.out.println(" 1 │  " + tabuleiro[1][0] + "  │  " + tabuleiro[1][1] + "  │  " + tabuleiro[1][2] + "  │");
+        System.out.println(separador);
+        System.out.println(" 2 │  " + tabuleiro[2][0] + "  │  " + tabuleiro[2][1] + "  │  " + tabuleiro[2][2] + "  │");
+        System.out.println(base);
+        System.out.println();
     }
 
     //criando método para verificar jogador
@@ -72,9 +80,6 @@ public class Game {
             System.out.println("Digite a linha escolhida (0, 1 ou 2): ");
             String texto = j.next();
 
-            System.out.println("Digite a coluna escolhida (0, 1 ou 2): ");
-            texto = j.next();
-
             //acrescentando válidação: o jogo só segue se digitar 0,1,3 (colunas)
             //se digitar errado, avisa que a opção é inválida
             while (!texto.equals("0") && !texto.equals("1") && !texto.equals("2")) {
@@ -83,6 +88,9 @@ public class Game {
             }
 
             linha_jogada = Integer.parseInt(texto);
+
+            System.out.println("Digite a coluna escolhida (0, 1 ou 2): ");
+            texto = j.next();
 
             //acrescentando válidação: o jogo só segue se digitar 0,1,3 (colunas)
             //se digitar errado, avisa que a opção é inválida
