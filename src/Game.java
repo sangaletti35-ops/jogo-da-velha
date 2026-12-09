@@ -13,6 +13,22 @@ public class Game {
     private int parada = 1;
     private int contagem = 0;
 
+    //variaveis para guardar nome dos jogadores
+    private String nome1;
+    private String nome2;
+
+    public void pegandoNomes (){
+
+        //pegando nome de jogadore
+        System.out.println("Digite o nome do primeiro jogador: ");
+        nome1 = j.nextLine();
+
+        System.out.println("Digite o nome do segundo jogadore: ");
+        nome2 = j.nextLine();
+    }
+
+
+
 
     //método para criar vazio nas colunas;
     public Game(){
@@ -23,6 +39,9 @@ public class Game {
         }
     }
     public void executar() {
+
+        //chamando método jogadores
+            pegandoNomes();
 
         //laço de repetição
         do {
@@ -68,6 +87,7 @@ public class Game {
         return jogador;
     }
 
+
     //criando um método para jogadas
     public void jogadas(){
         int linha_jogada;
@@ -76,6 +96,13 @@ public class Game {
         //adicionando laço de repetição
         //enquanto o jogador não fazer uma jogada válida, repete
         do {
+
+            //para perdurar o nome dos jogadores
+            if (jogador == 1) {
+                System.out.println( nome1 + " jogando" + " (x)");
+            } else {
+                System.out.println(nome2 + " jogando" + " (o)");
+            }
 
             System.out.println("Digite a linha escolhida (0, 1 ou 2): ");
             String texto = j.next();
@@ -139,10 +166,10 @@ public class Game {
                     !tabuleiro[i][0].equals(" ")){
                 if(jogador == 0) {
                     tela();
-                    System.out.println("Circulo venceu!");
+                    System.out.println(nome2 + " venceu jogando com o 0!");
                 } else {
                     tela();
-                    System.out.println("O x venceu!");
+                    System.out.println(nome1 + " venceu jogando com o x!");
                 }
                 parada = 0;
                 break;
@@ -155,10 +182,10 @@ public class Game {
                     !tabuleiro[0][i].equals(" ")){
                 if(jogador == 0) {
                     tela();
-                    System.out.println("Circulo venceu!");
+                    System.out.println(nome2 + " venceu jogando com o 0!");
                 } else {
                     tela();
-                    System.out.println("O x venceu!");
+                    System.out.println(nome1 + "venceu jogando com o x!");
                 }
                 parada = 0;
                 break;
@@ -171,10 +198,10 @@ public class Game {
                 && tabuleiro [2][0].equals(tabuleiro [0][2]) && !tabuleiro [2][0].equals(" "))) {
             if(jogador == 0) {
                 tela();
-                System.out.println("Circulo venceu!");
+                System.out.println(nome2 + "venceu com o 0!");
             } else {
                 tela();
-                System.out.println("O x venceu!");
+                System.out.println(nome1 + "venceu com o X!");
             }
             parada = 0;
         }
@@ -183,6 +210,7 @@ public class Game {
         if (parada != 0 && contagem == 9) {
             tela();
             System.out.println("Deu velha!");
+            System.out.println(nome1 + nome2 + "empataram!");
             parada = 0;
         }
     }
