@@ -1,0 +1,4 @@
+# Garante as quebras de linha certas em cada sistema, mesmo clonando no Windows:
+# o script do Linux/macOS precisa de LF; o do Windows, de CRLF.
+/mvnw text eol=lf
+*.cmd text eol=crlf
