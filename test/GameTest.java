@@ -28,7 +28,7 @@ class GameTest {
 
     private static String jogar(String teclado) {
         ByteArrayOutputStream tela = new ByteArrayOutputStream();
-        new Game(new Scanner(teclado), new PrintStream(tela, true, StandardCharsets.UTF_8)).executar();
+        new Game(new Scanner(teclado + "não\n"), new PrintStream(tela, true, StandardCharsets.UTF_8)).executar();
         return tela.toString(StandardCharsets.UTF_8);
     }
 

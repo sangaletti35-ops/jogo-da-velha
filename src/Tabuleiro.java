@@ -79,4 +79,13 @@ public class Tabuleiro {
     private static boolean tresIguais(String a, String b, String c) {
         return !a.equals(VAZIO) && a.equals(b) && a.equals(c);
     }
+
+    //método para vasculhar casas e colunas e ver se elas estão vazias ao iniciar uma nova partida
+    public void limpar() {
+        for (int linha = 0; linha < 3; linha++) {
+            for (int coluna = 0; coluna < 3; coluna++) {
+                casas [linha][coluna] = VAZIO;
+            }
+        }
+    }
 }

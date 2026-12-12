@@ -7,11 +7,11 @@ import java.util.Scanner;
  */
 public class Game {
 
-    //de onde vêm as jogadas e para onde vai o desenho:
-    //no jogo de verdade, o teclado e o console; nos testes, textos simulados
     private final Scanner entrada;
     private final PrintStream saida;
 
+    //separação de tabuleiro e game. Quando quisermos adicionar qualquer mudança nas regras não precisamos revisitar toda a classe game para isso,
+    //basta fazer na classe tabuleiro
     private final Tabuleiro tabuleiro = new Tabuleiro();
 
     //de quem é a vez: 1 = x (primeiro jogador), 0 = o (segundo jogador)
@@ -45,6 +45,7 @@ public class Game {
             verificarPartida();
         } while (parada != 0);
     }
+
 
     private void pegandoNomes() {
         saida.println("Digite o nome do primeiro jogador: ");
@@ -106,18 +107,41 @@ public class Game {
         return Integer.parseInt(texto);
     }
 
+
     private void verificarPartida() {
         //só quem acabou de jogar pode ter completado uma linha, coluna ou diagonal
         if (tabuleiro.vencedor() != null) {
             tela();
             saida.println(nomeDaVez() + " (" + simboloDaVez() + ") venceu a partida!");
             parada = 0;
+            saida.println("Deseja jogar novamente? (sim/não)");
+            String novaPartida = entrada.next();
+
+            if (novaPartida.equalsIgnoreCase("sim")) {
+                System.out.println("Iniciando nova partida!");
+                tabuleiro.limpar();
+                jogador = 0;
+                parada = 1;
+
+            } else {
+                System.out.println("Partida encerrada!");
+            }
         } else if (tabuleiro.estaCheio()) {
             //ninguém venceu e as nove casas foram preenchidas
             tela();
             saida.println("Deu velha!");
             saida.println(nome1 + " e " + nome2 + " empataram!");
             parada = 0;
+            saida.println("Deseja jogar novamente? (sim/não)");
+            String novaPartida = entrada.next();
+            if (novaPartida.equalsIgnoreCase("sim")) {
+                System.out.println("Iniciando nova partida!");
+                tabuleiro.limpar();
+                jogador = 0;
+                parada = 1;
+            } else {
+                System.out.println("Partida encerrada!");
+            }
         }
     }
 
