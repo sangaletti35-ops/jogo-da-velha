@@ -23,7 +23,7 @@ public class Game {
         System.out.println("Digite o nome do primeiro jogador: ");
         nome1 = j.nextLine();
 
-        System.out.println("Digite o nome do segundo jogadore: ");
+        System.out.println("Digite o nome do segundo jogador: ");
         nome2 = j.nextLine();
     }
 
@@ -50,7 +50,6 @@ public class Game {
             tela();
             //no comando executar chama a verificação de jogador
             verificarjogador();
-            System.out.println(jogador);
             //chamando método jogadas para validação
             jogadas();
             verificarPartida();
@@ -107,7 +106,7 @@ public class Game {
             System.out.println("Digite a linha escolhida (0, 1 ou 2): ");
             String texto = j.next();
 
-            //acrescentando válidação: o jogo só segue se digitar 0,1,3 (colunas)
+            //acrescentando válidação: o jogo só segue se digitar 0, 1 ou 2 (linhas)
             //se digitar errado, avisa que a opção é inválida
             while (!texto.equals("0") && !texto.equals("1") && !texto.equals("2")) {
                 System.out.println("Valor inválido! Digite 0, 1 ou 2.");
@@ -119,7 +118,7 @@ public class Game {
             System.out.println("Digite a coluna escolhida (0, 1 ou 2): ");
             texto = j.next();
 
-            //acrescentando válidação: o jogo só segue se digitar 0,1,3 (colunas)
+            //acrescentando válidação: o jogo só segue se digitar 0, 1 ou 2 (colunas)
             //se digitar errado, avisa que a opção é inválida
             while (!texto.equals("0") && !texto.equals("1") && !texto.equals("2")) {
                 System.out.println("Valor inválido! Digite 0, 1 ou 2.");
@@ -140,7 +139,7 @@ public class Game {
                 contagem++;
                 break;
             } else {
-                System.out.println("Tente novamente!");
+                System.out.println("Essa casa já está ocupada. Tente novamente!");
             }
 
         } while (true);
@@ -159,60 +158,54 @@ public class Game {
 
     public void verificarPartida() {
 
-        //fazer contagem das linhas
-        for (int i = 0; i <3; i++) {
-            if (tabuleiro [i][0].equals(tabuleiro[i][1]) &&
+        //verificar linhas
+        for (int i = 0; i < 3; i++) {
+            if (tabuleiro[i][0].equals(tabuleiro[i][1]) &&
                     tabuleiro[i][0].equals(tabuleiro[i][2]) &&
-                    !tabuleiro[i][0].equals(" ")){
-                if(jogador == 0) {
-                    tela();
-                    System.out.println(nome2 + " venceu jogando com o 0!");
-                } else {
-                    tela();
-                    System.out.println(nome1 + " venceu jogando com o x!");
-                }
-                parada = 0;
-                break;
+                    !tabuleiro[i][0].equals(" ")) {
+                anunciarVencedor();
+                //a partida acabou: sai sem procurar outra vitória,
+                //senão quem fecha linha e coluna na mesma jogada é anunciado duas vezes
+                return;
             }
         }
         //verificar colunas
-        for (int i = 0; i <3; i++) {
-            if (tabuleiro [0][i].equals(tabuleiro[1][i]) &&
+        for (int i = 0; i < 3; i++) {
+            if (tabuleiro[0][i].equals(tabuleiro[1][i]) &&
                     tabuleiro[0][i].equals(tabuleiro[2][i]) &&
-                    !tabuleiro[0][i].equals(" ")){
-                if(jogador == 0) {
-                    tela();
-                    System.out.println(nome2 + " venceu jogando com o 0!");
-                } else {
-                    tela();
-                    System.out.println(nome1 + "venceu jogando com o x!");
-                }
-                parada = 0;
-                break;
+                    !tabuleiro[0][i].equals(" ")) {
+                anunciarVencedor();
+                return;
             }
         }
         //verificar diagonais
-        if((tabuleiro[0][0].equals(tabuleiro[1][1]) &&
-                tabuleiro [0][0].equals(tabuleiro[2][2]) &&
-                !tabuleiro[0][0].equals(" ")) ||  (tabuleiro [2][0].equals(tabuleiro [1][1])
-                && tabuleiro [2][0].equals(tabuleiro [0][2]) && !tabuleiro [2][0].equals(" "))) {
-            if(jogador == 0) {
-                tela();
-                System.out.println(nome2 + "venceu com o 0!");
-            } else {
-                tela();
-                System.out.println(nome1 + "venceu com o X!");
-            }
-            parada = 0;
+        if ((tabuleiro[0][0].equals(tabuleiro[1][1]) &&
+                tabuleiro[0][0].equals(tabuleiro[2][2]) &&
+                !tabuleiro[0][0].equals(" ")) || (tabuleiro[2][0].equals(tabuleiro[1][1])
+                && tabuleiro[2][0].equals(tabuleiro[0][2]) && !tabuleiro[2][0].equals(" "))) {
+            anunciarVencedor();
+            return;
         }
 
         //se ninguém venceu e o tabuleiro encheu, deu velha
-        if (parada != 0 && contagem == 9) {
+        if (contagem == 9) {
             tela();
             System.out.println("Deu velha!");
-            System.out.println(nome1 + nome2 + "empataram!");
+            System.out.println(nome1 + " e " + nome2 + " empataram!");
             parada = 0;
         }
+    }
+
+    //uma única mensagem de vitória para linhas, colunas e diagonais
+    //(antes eram três cópias, e cada uma tinha um erro diferente: "0" no lugar de "o", espaço faltando...)
+    private void anunciarVencedor() {
+        tela();
+        if (jogador == 0) {
+            System.out.println(nome2 + " (o) venceu a partida!");
+        } else {
+            System.out.println(nome1 + " (x) venceu a partida!");
+        }
+        parada = 0;
     }
 
 }
